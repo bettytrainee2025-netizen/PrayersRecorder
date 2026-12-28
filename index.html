@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prayers for Becoming a Future Wife</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter (UI) & Lora (English Prayer Serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F2',
+            paper: '#FFFFFF',
+            borderWarm: '#E8E2D9',
+            charcoal: '#2C2825',
+            mutedText: '#6E665F',
+            sage: '#5C7C66',
+            sageLight: '#EEF3EF',
+            sageBorder: '#CFE0D4',
+            terracotta: '#B57B4C',
+            terracottaLight: '#FBF4EE',
+            terracottaBorder: '#E9D3BF',
+          },
+          fontFamily: {
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            serif: ['"Lora"', 'Georgia', 'Cambria', '"Times New Roman"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Calm, gentle transitions and paper-like reading comfort */
+    body {
+      background-color: #FAF8F5;
+      color: #2D2A26;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .prayer-body {
+      line-height: 1.85;
+      transition: font-size 0.15s ease;
+    }
+
+    .prayer-body.font-sm {
+      font-size: 15px;
+    }
+
+    .prayer-body.font-md {
+      font-size: 17.5px;
+    }
+
+    .prayer-body.font-lg {
+      font-size: 20px;
+    }
+
+    .prayer-body p + p {
+      margin-top: 1.25em;
+    }
+  </style>
+</head>
+<body class="font-sans min-h-screen flex flex-col">
+
+  <!-- Main Container -->
+  <div class="w-full max-w-2xl mx-auto px-4 sm:px-6 py-6 sm:py-10 flex-1 flex flex-col gap-5">
+
+    <!-- Minimal Header & Progress -->
+    <header class="flex flex-col gap-3">
+      <h1 class="text-xl sm:text-2xl font-serif font-semibold tracking-tight text-charcoal">
+        Prayers for Becoming a Future Wife
+      </h1>
+
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span id="progressText" class="text-xs sm:text-sm font-medium text-mutedText">
+            0 / 14
+          </span>
+          <span id="syncStatus" class="text-[11px] text-mutedText/70 transition-opacity"></span>
+        </div>
+
+        <!-- Font Size Controls (S / M / L) -->
+        <div class="inline-flex items-center bg-paper border border-borderWarm rounded-lg p-0.5" role="group" aria-label="Font size">
+          <button type="button" data-size="sm" class="font-size-btn px-2.5 py-1 text-xs font-medium rounded-md transition-colors">S</button>
+          <button type="button" data-size="md" class="font-size-btn px-2.5 py-1 text-xs font-medium rounded-md transition-colors">M</button>
+          <button type="button" data-size="lg" class="font-size-btn px-2.5 py-1 text-xs font-medium rounded-md transition-colors">L</button>
+        </div>
+      </div>
+
+      <!-- Thin Progress Bar -->
+      <div class="w-full h-1.5 bg-borderWarm/70 rounded-full overflow-hidden">
+        <div id="progressBar" class="h-full bg-sage rounded-full transition-all duration-300" style="width: 0%;"></div>
+      </div>
+    </header>
+
+    <!-- Main Prayer Reading Card -->
+    <main class="bg-paper border border-borderWarm rounded-2xl p-6 sm:p-8 shadow-sm">
+      <!-- Card Header -->
+      <div class="pb-4 mb-6 border-b border-borderWarm">
+        <span id="cardDayTitle" class="text-lg sm:text-xl font-serif font-semibold text-charcoal">
+          Day 1
+        </span>
+      </div>
+
+      <!-- English Prayer Text -->
+      <article id="prayerContent" class="prayer-body font-md font-serif text-charcoal">
+        <!-- Populated by JS -->
+      </article>
+
+      <!-- Author Signature -->
+      <div id="cardAuthor" class="mt-6 text-right text-sm sm:text-base text-mutedText font-serif italic">
+        — Lisa
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="mt-8 pt-6 border-t border-borderWarm flex items-center gap-3">
+        <button
+          type="button"
+          id="toggleCompleteBtn"
+          class="flex-1 py-3 px-4 rounded-xl font-medium text-sm sm:text-base transition-colors flex items-center justify-center"
+        >
+          <!-- Populated by JS -->
+        </button>
+
+        <button
+          type="button"
+          id="secondaryActionBtn"
+          class="py-3 px-4 sm:px-5 rounded-xl font-medium text-sm sm:text-base bg-cream text-charcoal border border-borderWarm hover:bg-borderWarm/40 disabled:opacity-40 disabled:cursor-not-allowed transition-colors shrink-0"
+        >
+          Next →
+        </button>
+      </div>
+    </main>
+
+    <!-- Compact 14-Day Grid (7x2) -->
+    <section aria-label="14-day progress overview">
+      <div id="daysGrid" class="grid grid-cols-7 gap-2">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Cycle History Section -->
+    <section aria-label="Cycle history" class="mt-2 pt-5 border-t border-borderWarm">
+      <div class="flex items-baseline justify-between mb-3">
+        <h2 class="text-sm font-semibold text-charcoal tracking-tight">Cycles</h2>
+        <span id="cyclesCountText" class="text-xs text-mutedText">0 completed</span>
+      </div>
+
+      <div id="cyclesList" class="flex flex-col gap-2">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Minimal Footer -->
+    <footer class="pt-3 pb-6 flex items-center justify-center">
+      <button
+        type="button"
+        id="footerResetBtn"
+        class="text-xs text-mutedText/80 hover:text-charcoal transition-colors py-1 px-2"
+      >
+        Reset
+      </button>
+    </footer>
+  </div>
+
+  <!-- Custom Confirmation Modal -->
+  <div
+    id="confirmModal"
+    class="hidden fixed inset-0 z-50 bg-charcoal/40 backdrop-blur-[1px] flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="bg-paper border border-borderWarm rounded-2xl max-w-xs w-full p-5 shadow-lg">
+      <h3 id="modalTitle" class="text-base font-semibold text-charcoal">
+        Reset current cycle progress?
+      </h3>
+      <p class="mt-1.5 text-xs text-mutedText">
+        Completed cycles will be kept.
+      </p>
+      <div class="mt-5 flex items-center justify-end gap-2">
+        <button
+          type="button"
+          id="cancelModalBtn"
+          class="px-3.5 py-2 text-xs sm:text-sm font-medium text-charcoal bg-cream border border-borderWarm hover:bg-borderWarm/40 rounded-xl transition-colors"
+        >
+          Cancel
+        </button>
+        <button
+          type="button"
+          id="confirmModalBtn"
+          class="px-3.5 py-2 text-xs sm:text-sm font-medium text-white bg-terracotta hover:opacity-90 rounded-xl transition-opacity"
+        >
+          Confirm
+        </button>
+      </div>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /**
+     * Complete 14-Day Prayers Data (Verbatim)
+     */
+    const PRAYERS = [
+      {
+        day: 1,
+        author: '— Lisa',
+        paragraphs: [
+          'Dear Lord,',
+          'I know that I am your daughter. You are the prefect Father and I could not ask for a better protector! I know that you have picked out the man that you want me to marry. You know his name, what he looks like, how he acts, his personality, his past and future flaws, and you are saving me for him. I know he will not be perfect and I know that I am not perfect. But I know that you are molding me into the kind of woman that my future husband needs.',
+          'Lord, I ask that you build in me the kind of characteristics that will support my husband and his ambitions and dreams. Help me to learn how to come alongside of him with a servants heart and with wisdom in how to be his right hand. I want to encourage bless, serve and obey my future husband in all matters. Please prepare me and equip me for this task while I am not yet married Jesus.',
+          'Thank you for training me Lord. Help me to accept any change that might take place while you are creating me to be a future Help-Meet. I love you Lord.\nAmen!'
+        ]
+      },
+      {
+        day: 2,
+        author: '— Sarah',
+        paragraphs: [
+          'Dear Lord,',
+          'Help me to cultivate an attitude of humility in my life. Don’t let me ever fall into a mindset of entitlement. Please help everything I do to flow from a heart of gratitude. I ask that you would show me how to put my future husband first.',
+          'Help me to be free from selfishness in all the relationships in my life, but especially in my future marriage. Show me how to live with a love like you have. Help me to prepare to purposefully search out ways to show my husband your sacrificial love.'
+        ]
+      },
+      {
+        day: 3,
+        author: '— Anna',
+        paragraphs: [
+          'Dear God,',
+          'Help me to put my trust in you and wait for you to bring my future husband to me in your perfect timing. Help me not to be anxious or worried about when that time will be but to rest and wait on you. Thank you that you have had this man picked out for me before I was even born. Thank you for making him for me.',
+          'Keep my heart pure and safe in your care so that I will be ready to marry him whenever you choose to bring him along. I love you Jesus. Thank you. Amen'
+        ]
+      },
+      {
+        day: 4,
+        author: '— Christy',
+        paragraphs: [
+          'Dear God,',
+          'Thank you so much for everything you’ve provided. Thank you for my family and friends who have all been so supportive over the years. Thank you for my parents’ (and future parents-in-laws’) wisdom and teaching.',
+          'I ask that you will build on this foundation of wisdom for generations to come. Please give me wisdom in (together with my future husband) establishing our house.',
+          'Please grant me discernment and understanding for the many opportunities and challenges ahead. Please help me to teach my children wisdom, not only through my words, but also through my actions. Thank you so much for promising to give us wisdom when we seek it. Amen.'
+        ]
+      },
+      {
+        day: 5,
+        author: '— Lisa',
+        paragraphs: [
+          'Lord Jesus,',
+          'Sometimes I feel so inadequate and unready to be a bride. I think of marriage as a vast and distant lifestyle that I’ve never before trod. I am scared of what might or might not happen. Give me faith Jesus. Help me to trust that you will work all things together for good. While I am single and waiting please train and prepare me for the challenges ahead. Help me to learn in Wisdom and Love. Give me the strength that my husband will need from me.',
+          'I know that marriage is a beautiful covenant between my future husband and You and I. Please show me areas in which I can grow before I am married. Help me to learn submission and honor, humility and grace, respect and admiration, love and selflessness. Gift me with the amount of time needed to learn each of these qualities so that I will be ready to bless my future beloved.',
+          'Thank you for your patient training Jesus. Thank you for the opportunity to fall in love with the man you have chosen to be my husband. Bless our future together as man and wife. I love you Lord!\nAmen.'
+        ]
+      },
+      {
+        day: 6,
+        author: '— Sarah',
+        paragraphs: [
+          'Lord, please teach me to be an encourager. Let me always build up others and never tear them down. Give me a desire to encourage my husband. Give me words of wisdom and peace to build him up with. Help me to encourage his dreams and plans.',
+          'Let us work as a team to build great things for your kingdom. Teach me not to fall into the pattern of criticism or negativity. Help my word to draw my future husband closer to you. Help me to encourage him to walk in Your ways in all things.\nAmen!'
+        ]
+      },
+      {
+        day: 7,
+        author: '— Anna',
+        paragraphs: [
+          'Dear Jesus,',
+          'Please help me to be prepared to go with my future husband and to follow without worry or questioning to wherever you may lead him and whatever you may have him to do.',
+          'Whether he’s a rancher, a pastor, a soldier, a missionary or anything else you choose for him to do, please prepare me to be a godly help-meet for him so that I can and encourage, and bless him as he follows wherever you may lead him.',
+          'Thank you Jesus, Amen.'
+        ]
+      },
+      {
+        day: 8,
+        author: '— Christy',
+        paragraphs: [
+          'Dear God,',
+          'I pray that you will give me patience and an attitude of grace. Please help me overlook offenses and respond graciously to conflict. Please help me to develop this pattern now rather than later. When others are bothering me, when situations are bothering me, and when I am even bothering myself, please remind me to take it all to you. Please remind me to talk with you first before confronting things.',
+          'Grant me discernment and understanding for the situations I don’t know how to confront. Thank you so much for the grace you’ve shown me, and for being the perfect model of forgiveness and love. Please help me to keep my focus always on you.',
+          'Amen.'
+        ]
+      },
+      {
+        day: 9,
+        author: '— Lisa',
+        paragraphs: [
+          'Dear Lord,',
+          'I want to unconditionally love my husband, with a full heart! I want to be his best friend, his helpful assistant, his endearing wife, and his adoring fan. I wish that everyday would be like spending a day in heaven on earth. I wish the honeymoon would last till we were old and frail. And I wish that our love for one another would not age and shrivel as our bodies do, but that it would stay young and passionate.',
+          'But Lord, I know that these are only wishes. I know that in marriage, just as in life, there will be struggles to face, battles to overcome, and tests that will need to be passed. I pray that you would strengthen my faith while I am young, Jesus. Equip me with the armor needed to go to battle and to have victory! Bless me with patience and endurance, Lord. I know that you will be by my side no matter what. When a trial comes to disrupt our marriage I pray that you would give me the understanding and wisdom that it will take to bear through it.',
+          'Thank you for teaching me Lord. Give me a spirit of humility and teach-ability as I prepare for a lifelong relationship with the husband you have chosen for me. I love you Lord!',
+          'Amen.'
+        ]
+      },
+      {
+        day: 10,
+        author: '— Lisa',
+        paragraphs: [
+          'Lord Jesus,',
+          'I want to be a Titus 2 and Proverbs 31 homemaker for my future husband. I want him to be able to walk in the door of our little home after a hard day of work and be blessed and comforted by the simple pleasures that come from me being a keeper of the home!',
+          'Help me to learn how to budget our money wisely, to cook and clean well, to teach our children and bring them up in the ways of the Lord, to garden, to bake, to manage the household and support my husband and his business. Help me to learn and practice these things at home, before I am married, so that I am prepared to bless and serve my husband after my wedding. Thank you for your word and scriptures that lovingly guide me in the ways to be a good help-meet.',
+          'Amen,'
+        ]
+      },
+      {
+        day: 11,
+        author: '— Sarah',
+        paragraphs: [
+          'Father, please help me to start developing healthy habits in every area of my life. Help me to physically develop good eating, exercising, and grooming habits. Teach me how to create time habits that will carry over to help my future husband. Help me to work when I should work, but also generate good habits of rest and recreation.',
+          'Let me devote constant time to prayer and Bible study so that I can grow in your grace. Show me the areas of my life that lack self-control, and then purge them from me. Let any bad habits or selfish lifestyle patterns be removed from me.',
+          'Help me to learn how to help my future husband order our whole life to meet your priorities and not the priorities of the world. Let me exhibit moderation and self control in every area of my life so that I can best serve you and help my husband.',
+          'Amen!'
+        ]
+      },
+      {
+        day: 12,
+        author: '— Lisa',
+        paragraphs: [
+          'Lord Jesus,',
+          'When I say “I do,” at my wedding I know that I am committing to a life of reverence and respect for my husband. Help me to recognize my husband as the leading role model in my life. Help me choose words that will only encourage him and enrich him in his walk with you, Lord.',
+          'Help me not feel that I will be leading an independent lifestyle after I am married but that I am to come under and a long side the leadership that you have given my husband as the head of our family. Help me to love and honor him, Jesus. I pray that we would always find time together as a couple, to read and pray. Let us be grounded in your Word as a married couple ought.',
+          'Thank you for giving us a model of the marriage union in your Word that we can follow and strive to exemplify. I love you, Lord!',
+          'Amen.'
+        ]
+      },
+      {
+        day: 13,
+        author: '— Anna',
+        paragraphs: [
+          'Dear Jesus,',
+          'Please help me to love my future husband my whole life long unselfishly and unconditionally. May I honor and respect, bless and encourage him, and be in love only with him. May he always be my prince and my hero in my eyes.',
+          'Please help our marriage to be strong and for both of us to stay focused on worshiping and loving you. Even when things get hard or difficult in life please don’t let me ever give up on my marriage to him but to see it through and trust you. I love you Jesus.',
+          'Thank you.'
+        ]
+      },
+      {
+        day: 14,
+        author: '— Lisa',
+        paragraphs: [
+          'Lord Jesus,',
+          'I pray that you would bless my future marriage with strength. Make us strong against the popular culture that has consumed the 21st century. Help my husband and I to be strong enough to say “no” to the world and “yes” to eternity in heaven with You! I pray that You would bless us with a wild love for one another so that we could face the world together.',
+          'Help us be a model of the Ephesians 5 marriage. Help us be good examples to our children so that they might want to do the same in their marriage and carry on the torch of un-defiled marriage union into the future generation. Let us love you and no other, Jesus.',
+          'I pray that as a future wife, I would have a desire to love you more than anyone, Lord. Ground me in Your Word of Truth and help me to fix my eyes on you. Give me a pure heart, a devoted mind, and a quiet soul. Teach me how to honor and submit to my husband in all areas of life. Thank you, Jesus! I love you.\nAmen,'
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = 'prayer14_progress_v1';
+    let memoryStorage = {};
+
+    // Cloud Sync State
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let userDocRef = null;
+    let hasInitialCloudLoad = false;
+    let syncFadeTimer = null;
+
+    // Application State
+    let state = {
+      completed: {},           // { "1": "2026-12-29", ... }
+      currentDay: 1,
+      fontSize: 'md',          // 'sm' | 'md' | 'lg'
+      cycles: [],              // [{ id, cycleNumber, startDate, endDate, daysTaken }]
+      currentCycleLogged: false
+    };
+
+    // Tracks which confirmation action is currently open ('reset' | 'clearHistory' | null)
+    let pendingModalAction = null;
+
+    // DOM Elements
+    const els = {
+      progressText: document.getElementById('progressText'),
+      syncStatus: document.getElementById('syncStatus'),
+      progressBar: document.getElementById('progressBar'),
+      fontSizeBtns: document.querySelectorAll('.font-size-btn'),
+      cardDayTitle: document.getElementById('cardDayTitle'),
+      cardAuthor: document.getElementById('cardAuthor'),
+      prayerContent: document.getElementById('prayerContent'),
+      toggleCompleteBtn: document.getElementById('toggleCompleteBtn'),
+      secondaryActionBtn: document.getElementById('secondaryActionBtn'),
+      daysGrid: document.getElementById('daysGrid'),
+      cyclesCountText: document.getElementById('cyclesCountText'),
+      cyclesList: document.getElementById('cyclesList'),
+      footerResetBtn: document.getElementById('footerResetBtn'),
+      confirmModal: document.getElementById('confirmModal'),
+      modalTitle: document.getElementById('modalTitle'),
+      cancelModalBtn: document.getElementById('cancelModalBtn'),
+      confirmModalBtn: document.getElementById('confirmModalBtn')
+    };
+
+    /**
+     * Get today's local date in ISO format (YYYY-MM-DD)
+     */
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    /**
+     * Normalize stored date strings into YYYY-MM-DD
+     */
+    function normalizeToISO(val) {
+      if (typeof val !== 'string' || !val.trim()) return getTodayISO();
+      const trimmed = val.trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return trimmed;
+      if (/^\d{4}\/\d{2}\/\d{2}$/.test(trimmed)) return trimmed.replace(/\//g, '-');
+      const mmdd = trimmed.match(/^(\d{1,2})\/(\d{1,2})$/);
+      if (mmdd) {
+        const y = new Date().getFullYear();
+        return `${y}-${mmdd[1].padStart(2, '0')}-${mmdd[2].padStart(2, '0')}`;
+      }
+      return getTodayISO();
+    }
+
+    /**
+     * Format ISO YYYY-MM-DD as MM/DD
+     */
+    function formatMMDD(isoStr) {
+      if (!isoStr) return '';
+      const parts = isoStr.split('-');
+      if (parts.length !== 3) return isoStr;
+      return `${parts[1]}/${parts[2]}`;
+    }
+
+    /**
+     * Format ISO YYYY-MM-DD as YYYY/MM/DD
+     */
+    function formatDisplayDate(isoStr) {
+      if (!isoStr) return '';
+      return isoStr.replace(/-/g, '/');
+    }
+
+    /**
+     * Calculate inclusive calendar days between two YYYY-MM-DD strings
+     */
+    function calcDaysTaken(startISO, endISO) {
+      const [sy, sm, sd] = startISO.split('-').map(Number);
+      const [ey, em, ed] = endISO.split('-').map(Number);
+      const startUTC = Date.UTC(sy, sm - 1, sd);
+      const endUTC = Date.UTC(ey, em - 1, ed);
+      return Math.max(1, Math.floor((endUTC - startUTC) / 86400000) + 1);
+    }
+
+    /**
+     * Update subtle sync status indicator
+     */
+    function setSyncStatus(text, autoFade = false) {
+      if (!els.syncStatus) return;
+      clearTimeout(syncFadeTimer);
+      els.syncStatus.textContent = text;
+      els.syncStatus.style.opacity = text ? '1' : '0';
+      if (autoFade && text) {
+        syncFadeTimer = setTimeout(() => {
+          els.syncStatus.style.opacity = '0';
+        }, 2000);
+      }
+    }
+
+    /**
+     * Apply a loaded state object (from local cache or cloud) into memory
+     */
+    function applyLoadedData(parsed, jumpToFirstUnread = false) {
+      if (!parsed || typeof parsed !== 'object') return;
+
+      const rawDates = parsed.readDates || parsed.completed;
+      if (rawDates && typeof rawDates === 'object') {
+        const normalized = {};
+        Object.keys(rawDates).forEach((k) => {
+          if (rawDates[k]) {
+            normalized[k] = normalizeToISO(rawDates[k]);
+          }
+        });
+        state.completed = normalized;
+      }
+
+      if (parsed.fontSize) {
+        const fs = String(parsed.fontSize).toLowerCase();
+        if (['sm', 'md', 'lg'].includes(fs)) {
+          state.fontSize = fs;
+        } else if (fs === 's') {
+          state.fontSize = 'sm';
+        } else if (fs === 'm') {
+          state.fontSize = 'md';
+        } else if (fs === 'l') {
+          state.fontSize = 'lg';
+        }
+      }
+
+      if (Array.isArray(parsed.cycles)) {
+        state.cycles = parsed.cycles.map((c, idx) => ({
+          id: c.id || Date.now() + idx,
+          cycleNumber: c.cycleNumber || (parsed.cycles.length - idx),
+          startDate: normalizeToISO(c.startDate),
+          endDate: normalizeToISO(c.endDate),
+          daysTaken: c.daysTaken || c.days || calcDaysTaken(normalizeToISO(c.startDate), normalizeToISO(c.endDate))
+        }));
+      }
+
+      if (typeof parsed.currentCycleLogged === 'boolean') {
+        state.currentCycleLogged = parsed.currentCycleLogged;
+      }
+
+      if (jumpToFirstUnread) {
+        const firstUnread = getFirstUnreadDay();
+        state.currentDay = firstUnread !== null ? firstUnread : 14;
+      }
+    }
+
+    /**
+     * Load persisted state from localStorage safely (instant cache before cloud sync)
+     */
+    function loadLocalState() {
+      try {
+        let raw = null;
+        try {
+          raw = localStorage.getItem(STORAGE_KEY);
+        } catch (storageErr) {
+          raw = memoryStorage[STORAGE_KEY] || null;
+        }
+        if (raw) {
+          applyLoadedData(JSON.parse(raw), true);
+          return;
+        }
+      } catch (e) {
+        console.warn('Unable to read local cache:', e);
+      }
+
+      const firstUnread = getFirstUnreadDay();
+      state.currentDay = firstUnread !== null ? firstUnread : 14;
+    }
+
+    /**
+     * Save state to local cache and immediately sync to Cloud Storage
+     */
+    async function saveState() {
+      const dataToSave = {
+        readDates: state.completed,
+        completed: state.completed,
+        fontSize: state.fontSize,
+        cycles: state.cycles.map((c) => ({
+          id: c.id,
+          cycleNumber: c.cycleNumber,
+          startDate: c.startDate,
+          endDate: c.endDate,
+          days: c.daysTaken,
+          daysTaken: c.daysTaken
+        })),
+        currentCycleLogged: state.currentCycleLogged,
+        updatedAt: Date.now()
+      };
+
+      const payload = JSON.stringify(dataToSave);
+      memoryStorage[STORAGE_KEY] = payload;
+      try {
+        localStorage.setItem(STORAGE_KEY, payload);
+      } catch (e) {
+        // Ignore storage errors in restricted iframes
+      }
+
+      if (currentUser && userDocRef) {
+        try {
+          setSyncStatus('Saving…');
+          await setDoc(userDocRef, dataToSave, { merge: true });
+          setSyncStatus('Saved', true);
+        } catch (err) {
+          console.error('Failed to save to cloud:', err);
+          setSyncStatus('Offline', true);
+        }
+      }
+    }
+
+    /**
+     * Initialize Firebase Auth and Firestore real-time sync
+     */
+    async function initCloudSync() {
+      try {
+        const configStr = typeof __firebase_config !== 'undefined' ? __firebase_config : null;
+        if (!configStr) return;
+
+        const firebaseConfig = JSON.parse(configStr);
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const initialToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        setSyncStatus('Syncing…');
+
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        // Authenticate first (custom token priority, fallback to anonymous)
+        if (initialToken) {
+          const cred = await signInWithCustomToken(auth, initialToken);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        if (!currentUser) return;
+
+        // Strict private user path: /artifacts/{appId}/users/{userId}/prayerProgress/state
+        userDocRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'prayerProgress', 'state');
+
+        onSnapshot(
+          userDocRef,
+          (snap) => {
+            if (snap.exists()) {
+              const cloudData = snap.data();
+              applyLoadedData(cloudData, !hasInitialCloudLoad);
+              hasInitialCloudLoad = true;
+              render();
+              setSyncStatus('Synced', true);
+            } else {
+              hasInitialCloudLoad = true;
+              // If local cache already has progress, push it to cloud
+              if (getCompletedCount() > 0 || state.cycles.length > 0) {
+                saveState();
+              } else {
+                setSyncStatus('', false);
+              }
+            }
+          },
+          (error) => {
+            console.error('Cloud sync error:', error);
+            setSyncStatus('Offline', true);
+          }
+        );
+      } catch (err) {
+        console.error('Failed to initialize cloud sync:', err);
+        setSyncStatus('', false);
+      }
+    }
+
+    /**
+     * Check if all 14 days are completed and log the cycle once
+     */
+    function checkAndLogCycle() {
+      if (getCompletedCount() === PRAYERS.length && !state.currentCycleLogged) {
+        const dates = PRAYERS.map((p) => state.completed[String(p.day)]).filter(Boolean).sort();
+        const startDate = dates[0] || getTodayISO();
+        const endDate = dates[dates.length - 1] || getTodayISO();
+        const daysTaken = calcDaysTaken(startDate, endDate);
+        const nextNumber = state.cycles.length > 0
+          ? Math.max(...state.cycles.map((c) => c.cycleNumber)) + 1
+          : 1;
+
+        state.cycles.unshift({
+          id: Date.now(),
+          cycleNumber: nextNumber,
+          startDate,
+          endDate,
+          daysTaken
+        });
+        state.currentCycleLogged = true;
+      }
+    }
+
+    /**
+     * Find the first unchecked day in sequence (1 -> 14). Returns null if all 14 are completed.
+     */
+    function getFirstUnreadDay() {
+      for (let i = 1; i <= PRAYERS.length; i++) {
+        if (!state.completed[String(i)]) {
+          return i;
+        }
+      }
+      return null;
+    }
+
+    /**
+     * Count how many days are completed
+     */
+    function getCompletedCount() {
+      return Object.keys(state.completed).filter((k) => Boolean(state.completed[k])).length;
+    }
+
+    /**
+     * Escape HTML and preserve line breaks inside paragraphs
+     */
+    function formatParagraph(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML.replace(/\n/g, '<br>');
+    }
+
+    /**
+     * Render the entire UI based on current state
+     */
+    function render() {
+      const completedCount = getCompletedCount();
+      const total = PRAYERS.length;
+      const percent = Math.round((completedCount / total) * 100);
+      const nextUnread = getFirstUnreadDay();
+      const allDone = nextUnread === null;
+      const currentPrayer = PRAYERS[state.currentDay - 1];
+      const currentCompletedISO = state.completed[String(state.currentDay)];
+      const isCurrentCompleted = Boolean(currentCompletedISO);
+
+      // 1. Minimal Progress Header & Font Size Controls
+      els.progressText.textContent = `${completedCount} / ${total}`;
+      els.progressBar.style.width = `${percent}%`;
+
+      els.fontSizeBtns.forEach((btn) => {
+        const isActive = btn.dataset.size === state.fontSize;
+        if (isActive) {
+          btn.className = 'font-size-btn px-2.5 py-1 text-xs font-semibold rounded-md transition-colors bg-charcoal text-white';
+        } else {
+          btn.className = 'font-size-btn px-2.5 py-1 text-xs font-medium rounded-md transition-colors text-mutedText hover:text-charcoal';
+        }
+      });
+
+      // 2. Main Reading Card
+      els.cardDayTitle.textContent = `Day ${currentPrayer.day}`;
+      els.cardAuthor.textContent = currentPrayer.author;
+
+      // Apply font size class & render Prayer Paragraphs
+      els.prayerContent.className = `prayer-body font-${state.fontSize} font-serif text-charcoal`;
+      els.prayerContent.innerHTML = currentPrayer.paragraphs
+        .map((p) => `<p>${formatParagraph(p)}</p>`)
+        .join('');
+
+      // Primary Button: Mark as Read / ✓ Read · MM/DD
+      if (isCurrentCompleted) {
+        els.toggleCompleteBtn.textContent = `✓ Read · ${formatMMDD(currentCompletedISO)}`;
+        els.toggleCompleteBtn.className = 'flex-1 py-3 px-4 rounded-xl font-medium text-sm sm:text-base transition-colors flex items-center justify-center bg-sageLight text-sage border border-sageBorder hover:bg-sage/15';
+      } else {
+        els.toggleCompleteBtn.textContent = 'Mark as Read';
+        els.toggleCompleteBtn.className = 'flex-1 py-3 px-4 rounded-xl font-medium text-sm sm:text-base transition-opacity flex items-center justify-center bg-sage text-white hover:opacity-90';
+      }
+
+      // Secondary Button: Next → or Start New Cycle
+      if (allDone) {
+        els.secondaryActionBtn.disabled = false;
+        els.secondaryActionBtn.textContent = 'Start New Cycle';
+        els.secondaryActionBtn.className = 'py-3 px-4 sm:px-5 rounded-xl font-medium text-sm sm:text-base bg-terracotta text-white hover:opacity-90 transition-opacity shrink-0';
+      } else {
+        els.secondaryActionBtn.disabled = false;
+        els.secondaryActionBtn.textContent = 'Next →';
+        els.secondaryActionBtn.className = 'py-3 px-4 sm:px-5 rounded-xl font-medium text-sm sm:text-base bg-cream text-charcoal border border-borderWarm hover:bg-borderWarm/40 disabled:opacity-40 disabled:cursor-not-allowed transition-colors shrink-0';
+      }
+
+      // 3. Compact 7x2 Days Grid (Numbers 1–14 only)
+      els.daysGrid.innerHTML = '';
+      PRAYERS.forEach((p) => {
+        const isDone = Boolean(state.completed[String(p.day)]);
+        const isNext = p.day === nextUnread;
+        const isCurrent = p.day === state.currentDay;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('aria-label', `Day ${p.day}`);
+
+        let classes = 'relative h-11 sm:h-12 rounded-xl border text-sm font-medium flex items-center justify-center transition-colors ';
+
+        if (isDone) {
+          classes += 'bg-sageLight border-sageBorder text-sage ';
+        } else if (isNext) {
+          classes += 'bg-terracottaLight border-terracotta text-terracotta font-semibold ';
+        } else {
+          classes += 'bg-paper border-borderWarm text-charcoal/80 hover:bg-cream ';
+        }
+
+        if (isCurrent) {
+          classes += 'ring-2 ring-offset-1 ring-charcoal/35 ';
+        }
+
+        btn.className = classes;
+        btn.innerHTML = isDone
+          ? `<span>${p.day}</span><span class="absolute top-1 right-1.5 text-[10px] leading-none">✓</span>`
+          : `<span>${p.day}</span>`;
+
+        btn.addEventListener('click', () => {
+          state.currentDay = p.day;
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        els.daysGrid.appendChild(btn);
+      });
+
+      // 4. Cycle History Section
+      els.cyclesCountText.textContent = `${state.cycles.length} completed`;
+      els.cyclesList.innerHTML = '';
+
+      // Show in-progress cycle at the very top (1 to 13 days read)
+      if (completedCount > 0 && completedCount < total) {
+        const currentDates = Object.values(state.completed).filter(Boolean).sort();
+        if (currentDates.length > 0) {
+          const nextCycleNum = state.cycles.length > 0
+            ? Math.max(...state.cycles.map((c) => c.cycleNumber)) + 1
+            : 1;
+          const inProgressRow = document.createElement('div');
+          inProgressRow.className = 'flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-terracottaLight/60 border border-terracottaBorder text-xs sm:text-sm';
+          inProgressRow.innerHTML = `
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="font-semibold text-terracotta shrink-0">#${nextCycleNum}</span>
+              <span class="text-charcoal truncate">${formatDisplayDate(currentDates[0])} – </span>
+            </div>
+          `;
+          els.cyclesList.appendChild(inProgressRow);
+        }
+      }
+
+      // Completed cycles (newest on top)
+      if (state.cycles.length > 0) {
+        state.cycles.forEach((cycle) => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-paper border border-borderWarm text-xs sm:text-sm';
+          row.innerHTML = `
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="font-semibold text-sage shrink-0">#${cycle.cycleNumber}</span>
+              <span class="text-charcoal truncate">${formatDisplayDate(cycle.startDate)} – ${formatDisplayDate(cycle.endDate)}</span>
+            </div>
+            <span class="text-mutedText font-medium shrink-0">${cycle.daysTaken}d</span>
+          `;
+          els.cyclesList.appendChild(row);
+        });
+      } else if (completedCount === 0) {
+        const emptyEl = document.createElement('p');
+        emptyEl.className = 'text-xs text-mutedText/80 py-1';
+        emptyEl.textContent = 'No completed cycles yet.';
+        els.cyclesList.appendChild(emptyEl);
+      }
+    }
+
+    /**
+     * Event Listeners
+     */
+    function bindEvents() {
+      // Font size toggle buttons
+      els.fontSizeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.fontSize = btn.dataset.size;
+          saveState();
+          render();
+        });
+      });
+
+      // Toggle current day completion
+      els.toggleCompleteBtn.addEventListener('click', () => {
+        const key = String(state.currentDay);
+        if (state.completed[key]) {
+          delete state.completed[key];
+          // If this cycle was just logged as completed, revert it back to in-progress
+          if (state.currentCycleLogged) {
+            state.cycles.shift();
+            state.currentCycleLogged = false;
+          }
+        } else {
+          state.completed[key] = getTodayISO();
+          checkAndLogCycle();
+        }
+        saveState();
+        render();
+      });
+
+      // Secondary action button: Next → or Start New Cycle
+      els.secondaryActionBtn.addEventListener('click', () => {
+        const nextUnread = getFirstUnreadDay();
+        if (nextUnread === null) {
+          // Start New Cycle (keeps completed cycles history intact)
+          state.completed = {};
+          state.currentCycleLogged = false;
+          state.currentDay = 1;
+          saveState();
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          // Jump to next day in sequence (or next unread if at Day 14)
+          if (state.currentDay < PRAYERS.length) {
+            state.currentDay += 1;
+          } else {
+            state.currentDay = nextUnread;
+          }
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+
+      // Custom Confirmation Modal
+      const openModal = (action, titleText, confirmText) => {
+        pendingModalAction = action;
+        els.modalTitle.textContent = titleText;
+        els.confirmModalBtn.textContent = confirmText;
+        els.confirmModal.classList.remove('hidden');
+      };
+
+      const closeModal = () => {
+        pendingModalAction = null;
+        els.confirmModal.classList.add('hidden');
+      };
+
+      els.footerResetBtn.addEventListener('click', () => {
+        openModal('reset', 'Reset current cycle progress?', 'Reset');
+      });
+
+      els.cancelModalBtn.addEventListener('click', closeModal);
+
+      els.confirmModal.addEventListener('click', (e) => {
+        if (e.target === els.confirmModal) {
+          closeModal();
+        }
+      });
+
+      els.confirmModalBtn.addEventListener('click', () => {
+        if (pendingModalAction === 'reset') {
+          state.completed = {};
+          state.currentCycleLogged = false;
+          state.currentDay = 1;
+        }
+        saveState();
+        closeModal();
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    // Initialize App
+    loadLocalState();
+    bindEvents();
+    render();
+    initCloudSync();
+  </script>
+</body>
+</html>
